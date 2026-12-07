@@ -1,7 +1,13 @@
 import { db } from "~/db";
 import { quizzes } from "~/db/schema";
 import { eq } from "drizzle-orm";
+import { z } from "zod";
 import { computeResult } from "./quiz";
+
+const quizAnswerSchema = z.object({
+  questionId: z.coerce.number().int().positive(),
+  optionId: z.coerce.number().int().positive(),
+});
 
 /**
  * The chosen option per question, from form fields named
@@ -12,12 +18,13 @@ export function parseQuizAnswers(
 ): Record<number, number> {
   const selectedAnswers: Record<number, number> = {};
   for (const [key, value] of entries) {
-    if (key.startsWith("question-")) {
-      const questionId = Number(key.replace("question-", ""));
-      const optionId = Number(value);
-      if (!isNaN(questionId) && !isNaN(optionId)) {
-        selectedAnswers[questionId] = optionId;
-      }
+    if (!key.startsWith("question-")) continue;
+    const answer = quizAnswerSchema.safeParse({
+      questionId: key.slice("question-".length),
+      optionId: value,
+    });
+    if (answer.success) {
+      selectedAnswers[answer.data.questionId] = answer.data.optionId;
     }
   }
   return selectedAnswers;

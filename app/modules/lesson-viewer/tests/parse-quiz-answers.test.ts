@@ -40,6 +40,14 @@ describe("parseQuizAnswers", () => {
     ).toEqual({ 6: 9 });
   });
 
+  it("skips a question whose id or option is empty, rather than reading it as 0", () => {
+    expect(
+      parseQuizAnswers(
+        formEntries({ "question-": "2", "question-4": "", "question-6": "9" })
+      )
+    ).toEqual({ 6: 9 });
+  });
+
   it("returns no answers for an empty form", () => {
     expect(parseQuizAnswers(formEntries({}))).toEqual({});
   });
