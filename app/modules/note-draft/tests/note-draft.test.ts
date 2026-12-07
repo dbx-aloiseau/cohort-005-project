@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { describeNoteDraft } from "../index";
+import { describeNoteDraft, saveableNoteBody } from "../index";
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
 
 describe("describeNoteDraft", () => {
@@ -75,5 +75,28 @@ describe("describeNoteDraft", () => {
     expect(draft.tooLong).toBe(true);
     expect(draft.canSave).toBe(false);
     expect(draft.length).toBe(MAX_NOTE_LENGTH + 1);
+  });
+});
+
+describe("saveableNoteBody", () => {
+  function errorFor(body: string) {
+    const result = saveableNoteBody.safeParse(body);
+    return result.success ? undefined : result.error.issues[0].message;
+  }
+
+  it("saves the body trimmed", () => {
+    expect(saveableNoteBody.parse("  Rewatch at 4:20 ")).toBe(
+      "Rewatch at 4:20"
+    );
+  });
+
+  it("asks for something to save when the body is blank", () => {
+    expect(errorFor("   ")).toBe("Write something before saving your note.");
+  });
+
+  it("names the limit when the body is too long", () => {
+    expect(errorFor("a".repeat(MAX_NOTE_LENGTH + 1))).toBe(
+      `Your note is over ${MAX_NOTE_LENGTH.toLocaleString("en")} characters, so it was not saved.`
+    );
   });
 });

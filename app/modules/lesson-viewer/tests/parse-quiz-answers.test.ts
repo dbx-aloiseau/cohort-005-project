@@ -28,6 +28,12 @@ describe("parseQuizAnswers", () => {
     ).toEqual({ 1: 3 });
   });
 
+  it("ignores a field that ends in a number but lacks the question prefix", () => {
+    expect(
+      parseQuizAnswers(formEntries({ selection12: "5", "question-1": "3" }))
+    ).toEqual({ 1: 3 });
+  });
+
   it("skips a question whose id or option is not a number", () => {
     expect(
       parseQuizAnswers(
