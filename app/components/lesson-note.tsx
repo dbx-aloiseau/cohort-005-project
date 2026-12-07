@@ -32,7 +32,7 @@ export function LessonNote({ note }: { note: SavedNote }) {
             rows={4}
             placeholder="Jot down what you want to remember from this lesson..."
             aria-label="Your notes"
-            className="resize-y"
+            className="resize-y [overflow-wrap:anywhere]"
           />
           <div className="flex items-center gap-3">
             <Button
