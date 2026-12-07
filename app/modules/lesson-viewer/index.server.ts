@@ -22,8 +22,12 @@ export function commentLessonId(commentId: number): number | undefined {
   return getCommentById(commentId)?.lessonId;
 }
 
-export function markLessonComplete(userId: number, lessonId: number): void {
-  markComplete(userId, lessonId);
+export function markLessonComplete(
+  userId: number,
+  lessonId: number,
+  now: Date
+): void {
+  markComplete(userId, lessonId, now);
 }
 
 export type { QuizSubmission, SubmitQuizResult };
