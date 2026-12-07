@@ -53,7 +53,8 @@ export function LessonNote({ note }: { note: SavedNote }) {
                 draft.tooLong ? "text-destructive" : "text-muted-foreground"
               )}
             >
-              {draft.length} / {draft.maxLength}
+              {draft.length.toLocaleString("en")} /{" "}
+              {draft.maxLength.toLocaleString("en")}
             </span>
           </div>
         </fetcher.Form>
