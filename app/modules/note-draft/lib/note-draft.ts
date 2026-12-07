@@ -1,4 +1,16 @@
+import { z } from "zod";
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
+
+// The one statement of what a saveable Note body is: the save-note action
+// parses with it and the editor offers a Save only when it would pass.
+export const noteBodySchema = z
+  .string()
+  .trim()
+  .min(1, "Write something before saving your note.")
+  .max(
+    MAX_NOTE_LENGTH,
+    `Your note is over ${MAX_NOTE_LENGTH.toLocaleString("en")} characters, so it was not saved.`
+  );
 
 export type NoteDraft = {
   /**
@@ -26,7 +38,6 @@ export function describeDraft(
     maxLength: MAX_NOTE_LENGTH,
     tooLong,
     unsaved,
-    // The server refuses an empty Note, so there is nothing to offer a Save for.
-    canSave: unsaved && !tooLong && trimmed.length > 0,
+    canSave: unsaved && noteBodySchema.safeParse(draft).success,
   };
 }

@@ -1,6 +1,13 @@
-import { describeDraft, type NoteDraft } from "./lib/note-draft";
+import {
+  describeDraft,
+  noteBodySchema,
+  type NoteDraft,
+} from "./lib/note-draft";
 
 export type { NoteDraft };
+
+/** A Note body as the save-note action accepts it: trimmed, non-empty, within the limit. */
+export const saveableNoteBody = noteBodySchema;
 
 /**
  * What the Lesson page's note editor shows for the Student's draft against
