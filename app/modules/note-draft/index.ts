@@ -1,4 +1,4 @@
-import { describe, type NoteDraft } from "./lib/note-draft";
+import { describeDraft, type NoteDraft } from "./lib/note-draft";
 
 export type { NoteDraft };
 
@@ -10,5 +10,5 @@ export function describeNoteDraft(
   draft: string,
   savedBody: string | null
 ): NoteDraft {
-  return describe(draft, savedBody);
+  return describeDraft(draft, savedBody);
 }

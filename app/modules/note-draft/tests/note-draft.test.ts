@@ -16,7 +16,7 @@ describe("describeNoteDraft", () => {
   it("offers no Save for a draft of only whitespace", () => {
     const draft = describeNoteDraft("   \n ", null);
     expect(draft.canSave).toBe(false);
-    expect(draft.length).toBe(5);
+    expect(draft.length).toBe(0);
   });
 
   it("offers a Save for a new draft", () => {
@@ -59,6 +59,13 @@ describe("describeNoteDraft", () => {
 
   it("accepts a draft exactly at the limit", () => {
     const draft = describeNoteDraft("a".repeat(MAX_NOTE_LENGTH), null);
+    expect(draft.tooLong).toBe(false);
+    expect(draft.canSave).toBe(true);
+  });
+
+  it("counts what the server saves, so trailing whitespace at the limit is not over it", () => {
+    const draft = describeNoteDraft(`${"a".repeat(MAX_NOTE_LENGTH)}  \n`, null);
+    expect(draft.length).toBe(MAX_NOTE_LENGTH);
     expect(draft.tooLong).toBe(false);
     expect(draft.canSave).toBe(true);
   });

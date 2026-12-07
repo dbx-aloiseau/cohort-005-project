@@ -1,7 +1,11 @@
 import { MAX_NOTE_LENGTH } from "~/lib/notes";
 
 export type NoteDraft = {
-  /** Characters in the draft, as the counter shows them. */
+  /**
+   * Characters the server would save: it trims the body before checking the
+   * limit, so the counter does too, and never reads over the limit while Save
+   * stays enabled.
+   */
   length: number;
   maxLength: number;
   tooLong: boolean;
@@ -10,12 +14,15 @@ export type NoteDraft = {
   canSave: boolean;
 };
 
-export function describe(draft: string, savedBody: string | null): NoteDraft {
+export function describeDraft(
+  draft: string,
+  savedBody: string | null
+): NoteDraft {
   const trimmed = draft.trim();
   const tooLong = trimmed.length > MAX_NOTE_LENGTH;
   const unsaved = trimmed !== (savedBody ?? "");
   return {
-    length: draft.length,
+    length: trimmed.length,
     maxLength: MAX_NOTE_LENGTH,
     tooLong,
     unsaved,
